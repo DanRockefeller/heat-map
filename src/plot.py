@@ -6,7 +6,8 @@ import mplcursors
 from numpy import ma
 from pyproj import Transformer
 
-def create_plot(masked_cobalt, bounds: list, crs: str) -> None:
+def create_plot(masked_cobalt, bounds: list, crs: str, max_distance: int = None, 
+                raster_resolution: int = None, rock_type_1: str = None, rock_type_2: str = None) -> None:
     """Create and display the cobalt prospect heatmap plot."""
     _, ax = subplots(figsize=(10, 10))
     minx, miny, maxx, maxy = bounds
@@ -37,6 +38,23 @@ def create_plot(masked_cobalt, bounds: list, crs: str) -> None:
         color='black'
     )
     ax.add_artist(scalebar)
+    
+    # Add parameter information text
+    if max_distance is not None or raster_resolution is not None or rock_type_1 is not None or rock_type_2 is not None:
+        param_text_parts = []
+        if max_distance is not None:
+            param_text_parts.append(f"Max Distance: {max_distance:,} m")
+        if raster_resolution is not None:
+            param_text_parts.append(f"Pixel Resolution: {raster_resolution} m")
+        if rock_type_1 is not None:
+            param_text_parts.append(f"Rock Type 1: {rock_type_1}")
+        if rock_type_2 is not None:
+            param_text_parts.append(f"Rock Type 2: {rock_type_2}")
+        
+        param_text = "\n".join(param_text_parts)
+        ax.text(0.5, -0.05, param_text, transform=ax.transAxes, 
+                ha='center', va='top', fontsize=9, 
+                bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
     
     transformer = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
     cursor = mplcursors.cursor(im, hover=True)

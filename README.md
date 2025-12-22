@@ -34,7 +34,7 @@ python src/main.py [OPTIONS]
 | `--max_distance` | integer | `10000` | Maximum distance in meters for scoring (range: 5000-10000) | `--max_distance 8000` |
 | `--raster_resolution` | integer | `100` | Raster resolution in meters | `--raster_resolution 50` |
 | `--rock_type_1` | string | `ultramafic,serpentinite` | Comma-separated search terms for first rock type | `--rock_type_1 "basalt,gabbro"` |
-| `--rock_type_2` | string | `granodiori` | Comma-separated search terms for second rock type | `--rock_type_2 "granite,granitic"` |
+| `--rock_type_2` | string | `granodioritic,granodiorite` | Comma-separated search terms for second rock type | `--rock_type_2 "granite,granitic"` |
 | `--show_plot` | flag | `True` | Display the plot interactively | `--show_plot` |
 | `--output` | string | `heat_map_<timestamp>.png` | Output PNG file path | `--output results/map.png` |
 | `--export_tiff` | flag | `False` | Export heatmap data as GeoTIFF | `--export_tiff` |

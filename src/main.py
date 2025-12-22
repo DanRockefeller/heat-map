@@ -16,7 +16,7 @@ DEFAULT_INPUT_FILE = "./BedrockP.gpkg"
 DEFAULT_RASTER_RESOLUTION = 100
 DEFAULT_MAX_DISTANCE = 10000
 DEFAULT_ROCK_TYPE_1 = "ultramafic,serpentinite" # Assume ultramafic is serpentinite
-DEFAULT_ROCK_TYPE_2 = "granodiori" # capture granodiorite and granodioritic
+DEFAULT_ROCK_TYPE_2 = "granodioritic,granodiorite" # capture granodiorite and granodioritic
 
 
 def filter_bedrock_type(bedrock_data: GeoDataFrame, *args: str) -> GeoDataFrame:
@@ -140,7 +140,8 @@ def main(args) -> None:
     )
 
     # Plot the heatmap data on a basemap of the area
-    create_plot(masked_cobalt, bedrock_data.total_bounds, bedrock_data.crs.to_string())
+    create_plot(masked_cobalt, bedrock_data.total_bounds, bedrock_data.crs.to_string(),
+                args.max_distance, args.raster_resolution, args.rock_type_1, args.rock_type_2)
     
     # Save the plot to file
     savefig(args.output, dpi=300, bbox_inches='tight')
